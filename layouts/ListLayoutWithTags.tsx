@@ -140,7 +140,7 @@ export default function ListLayoutWithTags({
           <div className="flex-1">
             <ul className="divide-ink/20 dark:divide-ink-dark/20 divide-y">
               {displayPosts.map((post) => {
-                const { path, date, title, summary, tags, thumbnail } = post // Destructure thumbnail
+                const { path, slug: postSlug, date, title, summary, tags, thumbnail } = post // Destructure thumbnail
                 return (
                   <li key={path} className="py-6 first:pt-0">
                     {/* Use flexbox for layout */}
@@ -150,7 +150,7 @@ export default function ListLayoutWithTags({
                       {/* Conditionally render thumbnail */}
                       {thumbnail && (
                         <div className="flex-shrink-0 xl:w-40">
-                          <Link href={`/${path}`} aria-label={`Link to ${title}`}>
+                          <Link href={`/writings/${postSlug}`} aria-label={`Link to ${title}`}>
                             <Image
                               src={thumbnail}
                               alt="" // Alt text can be improved if descriptions are available
@@ -167,7 +167,7 @@ export default function ListLayoutWithTags({
                         {/* Reordered Elements Start */}
                         <h2 className="font-display text-2xl leading-tight font-bold">
                           <Link
-                            href={`/${path}`}
+                            href={`/writings/${postSlug}`}
                             className="text-ink dark:text-ink-dark hover:underline"
                           >
                             {title}

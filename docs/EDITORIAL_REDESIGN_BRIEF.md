@@ -22,7 +22,7 @@ Reference screenshots in repo root:
 - `ref-joshwcomeau.jpeg` — take ONLY tag/chip styling and eyebrow labels.
 - `ref-rauno.jpeg`, `ref-emilkowalski.jpeg` — craft/typography references
   only, NOT the target aesthetic.
-- `baseline-home.jpeg`, `baseline-projects.jpeg`, `baseline-post.jpeg` —
+- `baseline-home.jpeg`, `baseline-post.jpeg` —
   pre-redesign state of this site.
 
 ## Requirements (owner, round 1)

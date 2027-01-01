@@ -3,9 +3,9 @@
   "version": "2.3.0",
   "private": true,
   "scripts": {
-    "start": "next dev",
-    "dev": "next dev",
-    "build": "node ./scripts/generate-og-images.mjs && next build && node ./scripts/postbuild.mjs",
+    "start": "yarn dev",
+    "dev": "node ./scripts/generate-cv-pages.mjs && next dev",
+    "build": "node ./scripts/generate-og-images.mjs && node ./scripts/generate-cv-pages.mjs && next build && node ./scripts/postbuild.mjs",
     "serve": "next start",
     "analyze": "cross-env ANALYZE=true next build",
     "lint": "next lint --fix --dir pages --dir app --dir components --dir lib --dir layouts --dir scripts",
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@headlessui/react": "2.2.0",
+    "@napi-rs/canvas": "^0.1.84",
     "@next/bundle-analyzer": "15.5.11",
     "@tailwindcss/forms": "^0.5.9",
     "@tailwindcss/postcss": "^4.0.5",
@@ -33,7 +34,6 @@
     "postcss": "^8.4.24",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "react-pdf": "^9.2.1",
     "reading-time": "1.5.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-citation": "^2.0.0",

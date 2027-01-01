@@ -81,14 +81,8 @@ const MobileNav = () => {
                     switch (title) {
                       case 'Home':
                         return 'nav.home'
-                      case 'check my mind':
-                        return 'nav.check-my-mind'
                       case 'writings':
                         return 'nav.writings'
-                      case 'agent blog':
-                        return 'nav.agent-blog'
-                      case 'projects':
-                        return 'nav.projects'
                       case 'cv':
                         return 'nav.cv'
                       default:
@@ -100,17 +94,12 @@ const MobileNav = () => {
                   const displayTitle = translationKey.startsWith('nav.')
                     ? t(translationKey as TranslationKey)
                     : link.title
-                  const isAgentBlog = link.title === 'agent blog'
 
                   return (
                     <Link
                       key={link.title}
                       href={link.href}
-                      className={`border-ink/20 text-ink dark:border-ink-dark/20 dark:text-ink-dark block w-full border-b py-4 font-mono text-sm tracking-[0.25em] uppercase outline outline-0 ${
-                        isAgentBlog
-                          ? 'rafiq-nav-link'
-                          : 'hover:text-primary-500 dark:hover:text-primary-400'
-                      }`}
+                      className="border-ink/20 text-ink hover:text-primary-500 dark:border-ink-dark/20 dark:text-ink-dark dark:hover:text-primary-400 block w-full border-b py-4 font-mono text-sm tracking-[0.25em] uppercase outline outline-0"
                       onClick={onToggleNav}
                     >
                       {displayTitle}

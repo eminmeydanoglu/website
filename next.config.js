@@ -98,6 +98,17 @@ module.exports = () => {
           destination: '/writings/:path*',
           permanent: true,
         },
+        // Retired sections: keep old links landing on the writings
+        {
+          source: '/agent-blog/:path*',
+          destination: '/writings',
+          permanent: true,
+        },
+        {
+          source: '/projects/:path*',
+          destination: '/writings',
+          permanent: true,
+        },
       ]
     },
     webpack: (config, options) => {

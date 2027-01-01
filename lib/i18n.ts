@@ -18,10 +18,7 @@ export const translations = {
     // Navigation
     'nav.home': 'Ana Sayfa',
     'nav.writings': 'yazılar',
-    'nav.agent-blog': 'ajan günlüğü',
-    'nav.projects': 'projeler',
     'nav.cv': 'özgeçmiş',
-    'nav.check-my-mind': 'zihnime göz at',
 
     // Site metadata
     'site.title': 'Emin Meydanoğlu',
@@ -35,8 +32,6 @@ export const translations = {
     'author.site-description':
       'Bu site, çalışmalarımı, düşüncelerimi ve devam eden projelerimi sizinle paylaştığım yer. Web sitesinde yazıları ve mühendislik proje günlüklerini bulabilirsiniz.',
     'author.also': 'Ayrıca,',
-    'author.brain-description':
-      '**Beynimin** önemli bir kısmını yayınlıyorum (çok kişisel olmayan her şey):',
     'author.youtube-description':
       'Çoğunlukla felsefeye adanmış bir YouTube kanalım var (neredeyse tüm videolar Türkçe):',
 
@@ -57,9 +52,23 @@ export const translations = {
 
     // Pages
     'page.blog': 'Yazılar',
-    'page.projects': 'Projeler',
     'page.cv': 'Özgeçmiş',
     'page.tags': 'Etiketler',
+
+    // Writings list
+    'list.search': 'Yazılarda ara...',
+    'list.tags': 'Etiketler',
+    'list.all': 'Tümü',
+    'list.all-tags': 'Tüm etiketler',
+    'list.newest': 'En yeni',
+    'list.oldest': 'En eski',
+    'list.clear': 'Temizle',
+    'list.empty': 'Yazı bulunamadı',
+    'list.empty-hint': 'Filtreleri temizleyip tekrar deneyin.',
+    'list.loading': 'Yükleniyor...',
+
+    // CV
+    'cv.download': 'PDF indir',
 
     // Footer
     'footer.built-with': 'ile yapılmıştır',
@@ -72,10 +81,7 @@ export const translations = {
     // Navigation
     'nav.home': 'Home',
     'nav.writings': 'writings',
-    'nav.agent-blog': 'agent blog',
-    'nav.projects': 'projects',
     'nav.cv': 'cv',
-    'nav.check-my-mind': 'check my mind',
 
     // Site metadata
     'site.title': 'Emin Meydanoğlu',
@@ -89,8 +95,6 @@ export const translations = {
     'author.site-description':
       'This site is where I share my work, thoughts, and ongoing projects with you. You can find writings and engineering project diaries right here on the website.',
     'author.also': 'Also,',
-    'author.brain-description':
-      "I publish a significant portion of my **brain** (everything that isn't too personal):",
     'author.youtube-description':
       'I have a YouTube channel, mostly dedicated to philosophy (almost all videos in Turkish):',
 
@@ -111,9 +115,23 @@ export const translations = {
 
     // Pages
     'page.blog': 'Writings',
-    'page.projects': 'Projects',
     'page.cv': 'CV',
     'page.tags': 'Tags',
+
+    // Writings list
+    'list.search': 'Search writings...',
+    'list.tags': 'Tags',
+    'list.all': 'All',
+    'list.all-tags': 'All tags',
+    'list.newest': 'Newest',
+    'list.oldest': 'Oldest',
+    'list.clear': 'Clear',
+    'list.empty': 'No writings found',
+    'list.empty-hint': 'Clear the filters and try again.',
+    'list.loading': 'Loading...',
+
+    // CV
+    'cv.download': 'Download PDF',
 
     // Footer
     'footer.built-with': 'Built with',

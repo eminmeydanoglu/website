@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslation } from '@/lib/LanguageContext'
 import { formatTagLabel } from '@/lib/post-tags'
 
 interface FilterTag {
@@ -30,6 +31,7 @@ const FilterBar = ({
   onSortChange,
   onClear,
 }: FilterBarProps) => {
+  const { t } = useTranslation()
   const [tagOpen, setTagOpen] = useState(false)
   const hasFilters = selectedTags.length > 0 || searchQuery !== ''
 
@@ -40,7 +42,7 @@ const FilterBar = ({
 
   const selectedTagLabel =
     selectedTagLabels.length === 0
-      ? 'Tümü'
+      ? t('list.all')
       : selectedTagLabels.length === 1
         ? selectedTagLabels[0]
         : `${selectedTagLabels[0]} +${selectedTagLabels.length - 1}`
@@ -51,7 +53,7 @@ const FilterBar = ({
         <div className="relative min-w-[200px] flex-1">
           <input
             type="text"
-            placeholder="Yazılarda ara..."
+            placeholder={t('list.search')}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="border-ink/40 text-ink focus:border-primary-500 focus:ring-primary-500 dark:border-ink-dark/40 dark:text-ink-dark w-full rounded-none border bg-transparent px-4 py-2.5 pl-10 font-mono text-xs tracking-wide placeholder-gray-500 focus:ring-1 dark:placeholder-gray-400"
@@ -76,7 +78,9 @@ const FilterBar = ({
             onClick={() => setTagOpen(!tagOpen)}
             className="border-ink/40 text-ink hover:bg-ink/5 dark:border-ink-dark/40 dark:text-ink-dark dark:hover:bg-ink-dark/10 flex items-center gap-2 rounded-none border bg-transparent px-4 py-2.5 font-mono text-xs tracking-wide"
           >
-            <span>Etiketler: {selectedTagLabel}</span>
+            <span>
+              {t('list.tags')}: {selectedTagLabel}
+            </span>
             <svg
               className={`h-4 w-4 transition-transform ${tagOpen ? 'rotate-180' : ''}`}
               fill="none"
@@ -105,7 +109,7 @@ const FilterBar = ({
                     : 'text-ink dark:text-ink-dark'
                 }`}
               >
-                Tüm etiketler
+                {t('list.all-tags')}
               </button>
               {availableTags.map((tag) => {
                 const active = selectedTags.includes(tag.value)
@@ -146,8 +150,8 @@ const FilterBar = ({
           onChange={(e) => onSortChange(e.target.value as 'date-desc' | 'date-asc' | 'title')}
           className="border-ink/40 text-ink focus:border-primary-500 focus:ring-primary-500 dark:border-ink-dark/40 dark:bg-paper-dark dark:text-ink-dark rounded-none border bg-transparent px-4 py-2.5 font-mono text-xs tracking-wide focus:ring-1"
         >
-          <option value="date-desc">En yeni</option>
-          <option value="date-asc">En eski</option>
+          <option value="date-desc">{t('list.newest')}</option>
+          <option value="date-asc">{t('list.oldest')}</option>
           <option value="title">A-Z</option>
         </select>
 
@@ -156,7 +160,7 @@ const FilterBar = ({
             onClick={onClear}
             className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 font-mono text-xs tracking-wide"
           >
-            ✕ Temizle
+            ✕ {t('list.clear')}
           </button>
         )}
       </div>

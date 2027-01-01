@@ -14,8 +14,6 @@ interface EditorialCardProps {
   tint: string
   /** Featured cards span two columns and get a wider image crop. */
   large?: boolean
-  /** Route prefix for the card link (e.g. `/agent-blog`). */
-  basePath?: string
 }
 
 /**
@@ -32,9 +30,8 @@ const EditorialCard = ({
   tags = [],
   tint,
   large = false,
-  basePath = '/writings',
 }: EditorialCardProps) => {
-  const href = `${basePath}/${slug}`
+  const href = `/writings/${slug}`
   const formattedDate = new Date(date).toLocaleDateString('tr-TR', {
     year: 'numeric',
     month: 'long',

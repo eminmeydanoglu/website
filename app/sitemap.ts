@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { allAgentLogs, allBlogs } from 'contentlayer/generated'
+import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
 
 export const dynamic = 'force-static'
@@ -10,21 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogRoutes = allBlogs
     .filter((post) => !post.draft)
     .map((post) => ({
-      url: `${siteUrl}/${post.path}`,
+      url: `${siteUrl}/writings/${post.slug}`,
       lastModified: post.lastmod || post.date,
     }))
 
-  const agentBlogRoutes = allAgentLogs
-    .filter((entry) => !entry.draft)
-    .map((entry) => ({
-      url: `${siteUrl}/agent-blog/${entry.slug}`,
-      lastModified: entry.lastmod || entry.date,
-    }))
-
-  const routes = ['', 'blog', 'agent-blog', 'projects', 'tags'].map((route) => ({
+  const routes = ['', 'writings', 'tags'].map((route) => ({
     url: `${siteUrl}/${route}`,
     lastModified: new Date().toISOString().split('T')[0],
   }))
 
-  return [...routes, ...blogRoutes, ...agentBlogRoutes]
+  return [...routes, ...blogRoutes]
 }

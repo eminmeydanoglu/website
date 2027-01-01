@@ -16,8 +16,7 @@ Personal website for Emin Meydanoğlu (meydanoglu.com).
 app/                  # Next.js App Router pages
 ├── page.tsx          # Homepage (Main component with blog list)
 ├── blog/             # Blog listing and [slug] pages
-├── projects/         # Projects page
-├── cv/               # CV viewer (PDF)
+├── cv/               # CV pages rendered from cv.pdf
 ├── tags/             # Tag-based filtering
 ├── layout.tsx        # Root layout with providers
 └── Main.tsx          # Main homepage component
@@ -28,10 +27,8 @@ components/           # Reusable UI components
 data/
 ├── blog/             # MDX blog posts
 ├── authors/          # Author MDX profiles (en/tr)
-├── projects/         # Project MDX files
 ├── siteMetadata.js   # Site config (title, social, analytics)
-├── headerNavLinks.ts # Navigation links
-└── projectsData.ts   # Projects list
+└── headerNavLinks.ts # Navigation links
 
 layouts/              # Page layout templates
 ├── PostLayout.tsx    # Blog post layout
@@ -134,6 +131,10 @@ before touching visual code.
   are checked into `scripts/fonts/` (OFL) and wired into sharp/libvips via
   a generated fontconfig file (SVG @font-face embedding does NOT work with
   the vendored librsvg — don't try). New posts just need a `thumbnail`.
+- **CV:** `/cv` shows page images, never an embedded PDF (browsers without an
+  inline viewer, e.g. Android Chrome, break). `scripts/generate-cv-pages.mjs`
+  (runs in `yarn build` and `yarn dev`) renders `public/static/cv.pdf` to the
+  git-ignored `public/static/cv/`. To update the CV just replace `cv.pdf`.
 - **26 design skills** live in `.agents/skills/` (project scope) — use the
   critique-* and ui-design skills when iterating on visuals.
 - Reference/baseline screenshots: `ref-*.jpeg`, `baseline-*.jpeg`,

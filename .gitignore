@@ -47,5 +47,8 @@ yarn-error.log*
 # Generated OG images
 /public/static/og/
 
+# CV page images rendered from public/static/cv.pdf
+/public/static/cv/
+
 # Contentlayer
 .contentlayer

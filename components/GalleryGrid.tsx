@@ -1,5 +1,6 @@
 import EditorialCard from './EditorialCard'
 import type { Blog } from 'contentlayer/generated'
+import { useTranslation } from '@/lib/LanguageContext'
 import { getPostTags } from '@/lib/post-tags'
 import { getPostTint } from '@/lib/post-tints'
 
@@ -14,16 +15,16 @@ interface GalleryGridProps {
  * same top edge and the layout reads as a clean grid.
  */
 const GalleryGrid = ({ posts }: GalleryGridProps) => {
+  const { t } = useTranslation()
+
   if (posts.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <span className="mb-4 text-6xl">📭</span>
         <h3 className="font-display text-ink dark:text-ink-dark mb-2 text-xl font-semibold">
-          Yazı bulunamadı
+          {t('list.empty')}
         </h3>
-        <p className="font-serif text-gray-600 dark:text-gray-400">
-          Filtreleri temizleyip tekrar deneyin.
-        </p>
+        <p className="font-serif text-gray-600 dark:text-gray-400">{t('list.empty-hint')}</p>
       </div>
     )
   }

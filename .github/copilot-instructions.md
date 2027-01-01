@@ -4,7 +4,7 @@ This is a Next.js 15 personal blog and portfolio website built with Tailwind CSS
 
 ## Architecture Overview
 
-- **Content System**: Uses Contentlayer 2 to transform MDX files in `data/blog/` and `data/projects/` into type-safe content objects
+- **Content System**: Uses Contentlayer 2 to transform MDX files in `data/blog/` into type-safe content objects
 - **Styling**: Tailwind CSS v4 with custom configurations in `tailwind.config.js` and `css/tailwind.css`
 - **Markdown Processing**: Rich MDX pipeline with math (KaTeX), syntax highlighting (Prism), and citation support
 - **Multi-language Support**: Content can be in Turkish or English (see existing blog posts)
@@ -14,7 +14,6 @@ This is a Next.js 15 personal blog and portfolio website built with Tailwind CSS
 ### Content Management
 
 - Blog posts: `data/blog/*.mdx` with frontmatter (title, date, tags, draft, summary, thumbnail)
-- Projects: `data/projects/*/index.mdx` with similar frontmatter structure
 - Authors: `data/authors/*.mdx` for author profiles
 - Site config: `data/siteMetadata.js` contains all site-wide settings and social links
 
@@ -44,9 +43,7 @@ yarn lint         # Run ESLint with auto-fix
 ### Content Creation
 
 1. Blog posts go in `data/blog/` as `.mdx` files
-2. Projects go in `data/projects/project-name/index.mdx`
-3. Add project metadata to `data/projectsData.ts`
-4. Images go in `public/static/images/`
+2. Images go in `public/static/images/`
 
 ### Styling Conventions
 
@@ -64,7 +61,7 @@ yarn lint         # Run ESLint with auto-fix
   - Code syntax highlighting (rehype-prism-plus)
   - Auto-linking headings
   - Citation support
-- **React PDF**: Used for CV/resume display functionality
+- **pdfjs-dist**: Renders `public/static/cv.pdf` to the page images on `/cv` at build time
 
 ## Project-Specific Patterns
 

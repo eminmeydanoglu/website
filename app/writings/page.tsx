@@ -16,8 +16,9 @@ function BlogContent() {
 }
 
 export default function BlogPage() {
+  const { t } = useTranslation()
   return (
-    <Suspense fallback={<div className="py-16 text-center">Yükleniyor...</div>}>
+    <Suspense fallback={<div className="py-16 text-center">{t('list.loading')}</div>}>
       <BlogContent />
     </Suspense>
   )
