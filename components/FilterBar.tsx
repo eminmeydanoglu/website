@@ -148,7 +148,7 @@ const FilterBar = ({
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value as 'date-desc' | 'date-asc' | 'title')}
-          className="border-ink/40 text-ink focus:border-primary-500 focus:ring-primary-500 dark:border-ink-dark/40 dark:bg-paper-dark dark:text-ink-dark rounded-none border bg-transparent px-4 py-2.5 font-mono text-xs tracking-wide focus:ring-1"
+          className="border-ink/40 text-ink focus:border-primary-500 focus:ring-primary-500 dark:border-ink-dark/40 dark:bg-paper-dark dark:text-ink-dark rounded-none border bg-transparent py-2.5 pr-10 pl-4 font-mono text-xs tracking-wide focus:ring-1"
         >
           <option value="date-desc">{t('list.newest')}</option>
           <option value="date-asc">{t('list.oldest')}</option>
